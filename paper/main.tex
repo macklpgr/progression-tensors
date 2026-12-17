@@ -1,0 +1,423 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,left=25mm,right=25mm,top=23mm,bottom=23mm,headheight=16pt,headsep=16pt]{geometry}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\usepackage[T1]{fontenc}
+\usepackage[sc]{mathpazo}
+\usepackage{microtype,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[unicode]{hyperref}
+\definecolor{ink}{HTML}{242424}
+\definecolor{note}{HTML}{494949}
+\hypersetup{colorlinks=true,allcolors=ink,pdftitle={Five orders for progression tensors},pdfauthor={Mack Grenfell},pdfsubject={Slice rank of tensors supported on arithmetic progressions},pdfkeywords={slice rank, arithmetic progression, tensor, total order, polynomial method}}
+\renewcommand{\sfdefault}{lmss}
+\pagestyle{myheadings}
+\markright{\small\color{note}\sffamily Five orders for progression tensors\hfill M.\ Grenfell\qquad}
+\clubpenalty=10000
+\widowpenalty=10000
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.4pt}
+\setlength{\emergencystretch}{1em}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\linespread{1.106}
+\newcounter{partnumber}
+\newcommand{\parthead}[1]{\par\addvspace{15pt plus 5pt minus 2pt}\pagebreak[2]\refstepcounter{partnumber}\pdfbookmark[1]{\thepartnumber. #1}{sec\thepartnumber}{\Large\bfseries\color{ink}\thepartnumber\quad #1\par}\nobreak\smallskip\nobreak}
+\newcommand{\lead}[1]{\textbf{\color{ink}#1}\enspace}
+\newcommand{\myend}{\unskip\nobreak\hfill\(\square\)}
+\newtheoremstyle{plainblock}{5pt}{4pt}{\normalfont}{}{\bfseries\color{ink}}{.}{.55em}{}
+\theoremstyle{plainblock}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{definition}[theorem]{Definition}
+
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\sr}{\operatorname{sr}}
+\newcommand{\res}[1]{\langle #1\rangle}
+\begin{document}
+\raggedbottom
+\thispagestyle{plain}
+{\fontsize{23.3}{27}\selectfont\bfseries Five orders for progression tensors\par}
+\vspace{6pt}
+Mack Grenfell\hfill{\small\color{note}17 December 2026\par}
+\smallskip
+
+\lead{Abstract.} Let $G$ be a finite abelian group. For $k\ge5$ we prove that every tensor supported on $k$-term arithmetic progressions with nonzero diagonal has slice rank $|G|$ over every field. Zeros on nonconstant progressions are allowed. Tao and Sawin proved this for $k\ge8$, and Borst for $k\ge7$. We give five total orders making all constant progressions maximal, and show that five is optimal for this method. A separate argument bounds slice rank below by the fractional matching number of the support. For four terms this works on every cyclic group, and with computer-verified rational certificates on every $G$ whose Sylow subgroups at primes $p\ge23$ are cyclic. An integer certificate handles $(\Z/23)^2$ in every characteristic. The bound also holds on every $G$ in characteristic zero, in characteristics prime to $|G|$, and in characteristics at most $19$. For three terms on a cyclic group we obtain the sharp minimum $|2G|$ with nonzero diagonal.
+
+The \emph{slice rank} $\sr(T)$ of a function $T\colon X^k\to\F$ is the least $r$ such that $T$ is a sum of $r$ functions of the form $f(x_i)\,g(x_1,\ldots,x_{i-1},x_{i+1},\ldots,x_k)$. Let $G$ be a finite abelian group. A \emph{$k$-term progression} is a tuple $(x,x+d,\ldots,x+(k-1)d)$ with $x,d\in G$. We include $d=0$ and progressions with repeated terms. A \emph{progression tensor} of length $k$ is a function $T\colon G^k\to\F$ that vanishes at every tuple that is not a $k$-term progression. Its diagonal is \emph{nonzero} if $T(a,\ldots,a)\ne0$ for every $a\in G$.
+
+\begin{theorem}\label{th:main}
+Let $G$ be a finite abelian group, $\F$ any field and $k\ge5$. Every progression tensor of length $k$ on $G$ with nonzero diagonal has slice rank $|G|$. If $G$ is a $2$-group, the same holds for $k=4$.
+\end{theorem}
+
+If $A\subseteq G$ contains no nonconstant $k$-term progression and $T$ is a progression tensor with nonzero diagonal, then $T$ restricted to $A^k$ is diagonal with nonzero entries, so $|A|\le\sr(T)$. This is the slice rank method of Tao \cite{T}. Theorem~\ref{th:main} says that for $k\ge5$ no progression tensor gives a bound better than $|G|$, whatever its entries on nonconstant progressions.
+
+Tao and Sawin proved Theorem~\ref{th:main} for $k\ge8$ \cite[Proposition~11]{TS}. Borst gave seven orders that do the same work, which lowers the threshold to $k\ge7$, and asked for which $n$ suitable orders exist for six-term progressions in $\Z/n$ \cite[Theorem~7 and p.~17]{B}. Theorem~\ref{th:cyclic} and the extension argument below answer this for every $n$, with five orders. Karingula and Lovett proved the conclusion for every $k\ge4$ under a different hypothesis, namely that $T$ is nonzero at every $k$-term progression \cite[Theorem~3]{KL}. They explicitly distinguish their support hypothesis from that of Tao and Sawin \cite[p.~1]{KL}.
+
+This distinction matters on $(\Z/4)^n$, where one may want to suppress nonconstant progressions with repeated terms. Sections~\ref{sec:short}--\ref{sec:char} examine shorter lengths and arbitrary supports. They give a lower bound even without a diagonal.
+
+We follow Tao and Sawin and use total orders. Positions are indexed $0,\ldots,k-1$.
+
+\lead{Definition.} A \emph{certificate of length $k$} on $G$ is a list of total orders $\le_0,\ldots,\le_{k-1}$ on $G$ such that for every $a\in G$ and every $(x,d)\ne(a,0)$ there is an index $i$ with $x+id<_i a$.
+
+A progression \emph{dominates} $a$ if its $i$-th term is at least $a$ in $\le_i$ for every $i$. Thus the only progression dominating $a$ must be $(a,\ldots,a)$. Appending orders to a certificate gives a longer one, since the first $k$ terms of a progression form a progression with the same $x$ and $d$. Restricting the orders to a subgroup gives a certificate on the subgroup. Applying one affine bijection $y\mapsto uy+v$ of $G$, with $u$ an automorphism, to all orders gives a certificate.
+
+Corollary~\ref{cor:rank} in Section~\ref{sec:rank} shows that a certificate of length $k$ on $G$ gives Theorem~\ref{th:main} for $G$ and $k$. The core of the paper is the following construction. For $y\in\Z/n$ write $\res y$ for its representative in $\{0,\ldots,n-1\}$.
+
+\begin{theorem}\label{th:cyclic}
+Let $n$ be odd and $h=(n-1)/2$. Order $\Z/n$ in positions $0$ and $4$ by $\res y$, in positions $1$ and $3$ by $\res{y+h}$, and in position $2$ by $-\res{2y}$, the smaller key being the lower element. These five orders form a certificate of length five on $\Z/n$.
+\end{theorem}
+
+The keys are injective because $n$ is odd. Positions $1$ and $3$ order the symmetric representatives $\res{y+h}-h\in\{-h,\ldots,h\}$. Position $2$ lists the elements by decreasing $\res{2y}$, so $0$ is its greatest element. For $n=7$ the orders are as follows, each from least to greatest.
+\begin{center}
+\small
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+positions $0$ and $4$ & $0$ & $1$ & $2$ & $3$ & $4$ & $5$ & $6$\\
+positions $1$ and $3$ & $4$ & $5$ & $6$ & $0$ & $1$ & $2$ & $3$\\
+position $2$ & $3$ & $6$ & $2$ & $5$ & $1$ & $4$ & $0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\lead{Proof.} Fix $a\in\Z/n$ and $(x,d)$, put $x_i=x+id$ and $A=\res a$, and suppose that $x_i\ge_i a$ for $i=0,\ldots,4$. We show that $x=a$ and $d=0$. Position $2$ gives $\res{2x_2}\le\res{2a}$. Note that
+\[
+ 2x_2=x_1+x_3=x_0+x_4 .
+\]
+\emph{Case $A\le h$.} Then $\res{2a}=2A$, and $\res{a+h}-h=A$. Positions $1$ and $3$ give $\res{x_j+h}-h\ge A\ge0$ for $j=1,3$. A symmetric representative in $[0,h]$ is the ordinary one, so $\res{x_1},\res{x_3}\in[A,h]$. Their sum $S$ lies in $[2A,n-1]$ and is congruent to $2x_2$, hence $\res{2x_2}=S\ge2A$. Together with $\res{2x_2}\le2A$ this forces $\res{x_1}=\res{x_3}=A$. So $2d=x_3-x_1=0$, hence $d=0$ as $n$ is odd, and $x=x_1=a$.
+
+\emph{Case $A\ge h+1$.} Then $2A\ge n+1$ and $\res{2a}=2A-n$. Positions $0$ and $4$ give $\res{x_0},\res{x_4}\in[A,n-1]$. Their sum $S$ lies in $[2A,2n-2]\subseteq[n+1,2n-2]$ and is congruent to $2x_2$, hence $\res{2x_2}=S-n\ge2A-n$. Together with $\res{2x_2}\le2A-n$ this forces $\res{x_0}=\res{x_4}=A$. So $4d=0$, hence $d=0$, and $x=x_0=a$. \myend
+
+The first case uses positions $1,2,3$ and the second positions $0,2,4$. The mechanism needs a middle term flanked by two symmetric pairs, which first happens at length five. In position~$2$ the key $-\res{2y}$ orders the elements in the same way as $\res{-2y-1}$, so all five orders are of the affine form $y\mapsto\res{uy+v}$, with multipliers $(1,1,-2,1,1)$.
+
+\parthead{From orders to slice rank}\label{sec:rank}
+The following lemma is the case of Tao and Sawin's lower bound \cite[Proposition~4]{TS} used in their proof of Proposition~11 there. Borst gives the same statement for progressions \cite[Theorem~6]{B}. We include the short proof.
+
+\begin{lemma}\label{lem:pivot}
+Let $X_0,\ldots,X_{k-1}$ be finite totally ordered sets and $T$ a function on their product. Let $D$ be a subset of the support of $T$ whose elements pairwise differ in every coordinate, and suppose each $b\in D$ is maximal in the support for the product order. Then $\sr(T)\ge|D|$.
+\end{lemma}
+
+\lead{Proof.} Write $T$ as a sum of slices, $r_i$ of them in direction $i$. Let $V_i$ be the span of their one-variable factors in direction $i$, and $W_i$ the space of functions $w$ on $X_i$ with $\sum_yw(y)f(y)=0$ for all $f\in V_i$. Then $\dim W_i\ge|X_i|-r_i$. Let $P_i$ be the set of least elements of the supports of nonzero members of $W_i$. An echelon basis shows that $|P_i|=\dim W_i$. Suppose $b\in D$ has $b_i\in P_i$ for every $i$, and choose $w_i\in W_i$ whose support has least element $b_i$. Pairing $T$ with $w_0\otimes\cdots\otimes w_{k-1}$ kills every slice, so $\sum_xT(x)\prod_iw_i(x_i)=0$. A point $x$ contributes only if $T(x)\ne0$ and $x_i\ge b_i$ for all $i$, that is only if $x=b$. The single remaining term $T(b)\prod_iw_i(b_i)$ is nonzero, a contradiction. So every $b\in D$ has a coordinate $b_i\notin P_i$. Assign $b$ to one such pair $(i,b_i)$. Elements of $D$ differ in every coordinate, so the assignment is injective, and
+\[
+ |D|\le\sum_i|X_i\setminus P_i|\le\sum_i r_i . \qquad\square
+\]
+
+\begin{corollary}\label{cor:rank}
+If $G$ carries a certificate of length $k$, every progression tensor of length $k$ on $G$ with nonzero diagonal has slice rank $|G|$, over every field.
+\end{corollary}
+
+\lead{Proof.} Order position $i$ by $\le_i$ and let $D$ be the diagonal. A point of the support that is coordinatewise at least $(a,\ldots,a)$ is a progression dominating $a$, so it is $(a,\ldots,a)$. Lemma~\ref{lem:pivot} gives $\sr(T)\ge|G|$, and slicing along one direction gives $\sr(T)\le|G|$. \myend
+
+\parthead{All finite abelian groups}\label{sec:groups}
+Tao and Sawin pass from cyclic groups to products by ordering lexicographically \cite[proof of Proposition~11]{TS}. The same idea works along any subgroup.
+
+\begin{lemma}\label{lem:ext}
+\textup{(a)} Let $H$ be a subgroup of $G$. If $H$ and $G/H$ carry certificates of length $k$, so does $G$.
+
+\textup{(b)} Order $\Z/2$ by $1<0$ in positions $0$ and $1$, and by $0<1$ in positions $2$ and $3$. This is a certificate of length four.
+\end{lemma}
+
+\lead{Proof.} (a) Let $\pi$ be the quotient map and choose a representative $s(q)$ of each coset $q$. Every $g\in G$ is uniquely $s(\pi(g))+\eta(g)$ with $\eta(g)\in H$. Put $g<_ig'$ if $\pi(g)<_i\pi(g')$ in the $i$-th order of $G/H$, or if $\pi(g)=\pi(g')$ and $\eta(g)<_i\eta(g')$ in the $i$-th order of $H$. Suppose $x+id\ge_ia$ for all $i$. Then $\pi(x)+i\pi(d)\ge_i\pi(a)$ for all $i$, so $\pi(d)=0$ and $\pi(x)=\pi(a)$. All terms lie in one coset and $d\in H$, so $\eta(x+id)=\eta(x)+id$. The comparisons now take place in $H$, and the certificate there gives $d=0$ and $\eta(x)=\eta(a)$, so $x=a$.
+
+(b) The element $0$ is greatest in positions $0$ and $1$, so a progression dominating $0$ has $x=x+d=0$. The element $1$ is greatest in positions $2$ and $3$, so a progression dominating $1$ has $x+2d=x+3d=1$. In both cases $d=0$. \myend
+
+\lead{Proof of Theorem~\ref{th:main}.} By Corollary~\ref{cor:rank} it suffices to show that every finite abelian group $G$ carries a certificate of length five, and of length four when $G$ is a $2$-group. We induct on $|G|$, the trivial case being immediate. A nontrivial $G$ has a subgroup $H$ of prime index $p$. The quotient $\Z/p$ carries a certificate of length five by Theorem~\ref{th:cyclic} when $p$ is odd, and one of length four by Lemma~\ref{lem:ext}(b) when $p=2$. If $G$ is a $2$-group then $p=2$ and $H$ is a $2$-group. Lemma~\ref{lem:ext}(a), the induction hypothesis for $H$, and the padding of shorter certificates finish the proof. \myend
+
+For cyclic $2$-groups the construction is explicit. Write $\beta(y)$ for the integer obtained by reversing the $m$ binary digits of $\res y$.
+
+\begin{theorem}\label{th:two}
+For $m\ge1$ on $\Z/2^m$, order positions $0$ and $1$ by decreasing $\beta(y)$ and positions $2$ and $3$ by increasing $\beta(y)$. This is a certificate of length four.
+\end{theorem}
+
+\lead{Proof.} Apply Lemma~\ref{lem:ext}(a) to $H=2\Z/2^m$, identified with $\Z/2^{m-1}$ by halving, with representatives $0$ and $1$, and induct on $m\ge1$ from Lemma~\ref{lem:ext}(b). The resulting order compares the last binary digit first, with $1<0$ in positions $0,1$ and $0<1$ in positions $2,3$, and then the remaining digits by the same rule. This is the order of $\beta$, decreasing and increasing respectively. \myend
+
+\parthead{Where orders stop}\label{sec:stop}
+Length five is needed as soon as $|G|$ is divisible by three.
+
+\begin{proposition}\label{prop:three}
+The group $\Z/3$ carries no certificate of length four. Hence no finite abelian group whose order is divisible by $3$ carries a certificate of length four or less.
+\end{proposition}
+
+\lead{Proof.} In $\Z/3$ a four-term progression is $(x,x+d,x+2d,x)$, and any three distinct elements in any order form its first three terms. Let $t_1$ and $t_2$ be the greatest elements of $\le_1$ and $\le_2$. We find distinct $c,u,v$ with $u\ge_1c$ and $v\ge_2c$. If $t_1\ne t_2$, let $c$ be the third element and take $u=t_1$, $v=t_2$. If $t_1=t_2$, let $c$ be the least element of $\le_1$, take $v=t_1$, and let $u$ be the remaining element. In both cases $(c,u,v,c)$ is a nonconstant progression dominating $c$. The second statement follows by restriction to a subgroup of order three and by padding. \myend
+
+For length three a counting argument applies to every prime.
+
+\begin{lemma}\label{lem:null}
+Let $p$ be prime, $k\ge2$, and let $U_0,\ldots,U_{k-1}\subseteq\Z/p$ contain $0$. Suppose that $(0,0)$ is the only pair $(x,d)$ with $x+id\in U_i$ for all $i$. Then
+\[
+ \sum_{i=0}^{k-1}\bigl(|U_i|-1\bigr)\le(k-2)(p-1).
+\]
+\end{lemma}
+
+\lead{Proof.} Work in $\F_p[y_0,\ldots,y_{k-1}]$. A point of $\F_p^k$ is a progression exactly when its second differences $\ell_j=y_j-2y_{j+1}+y_{j+2}$ vanish, so $P=\prod_{j=0}^{k-3}(1-\ell_j^{\,p-1})$ is the indicator of the progressions, of degree at most $(k-2)(p-1)$. Put $t_i=|U_i|-1$ and $g=\prod_i\prod_{u\in U_i\setminus\{0\}}(y_i-u)$. On the box $B=U_0\times\cdots\times U_{k-1}$ both $P$ and $g$ vanish except at $0$, where $P=1$ and $g(0)\ne0$. So $f=g-g(0)P$ vanishes on $B$. Suppose $\sum_it_i>(k-2)(p-1)$. Then the only monomial of $f$ of degree $\sum_it_i$ is $y^t=\prod_iy_i^{t_i}$, with coefficient $1$. On $B$ we may replace $y_i^{t_i+1}$ by a polynomial of lower degree in $y_i$, since $\prod_{u\in U_i}(y_i-u)$ vanishes there. Doing so until every exponent of $y_i$ is at most $t_i$ gives a polynomial $\bar f$ that agrees with $f$ on $B$. Each replacement lowers the degree and $y^t$ needs none, so $y^t$ keeps coefficient $1$ in $\bar f$. A nonzero polynomial of degree at most $t_i$ in each $y_i$ is not identically zero on a box with sides of size $t_i+1$, by induction on the number of variables. This contradicts $\bar f=0$ on $B$. \myend
+
+For $k\ge3$ this is the restricted-variable Chevalley theorem of Schauz and Brink applied to the second differences \cite[Theorem~1.4]{CFS}. The proof uses the polynomial reduction from Alon's Combinatorial Nullstellensatz \cite[Theorem~1.2]{Alon}.
+
+\begin{corollary}\label{cor:count}
+No nontrivial finite abelian group carries a certificate of length three. If $\Z/p$ carries a certificate of length four, then $\sum_{i=0}^{3}|\{y:y\ge_i a\}|=2p+2$ for every $a\in\Z/p$.
+\end{corollary}
+
+\lead{Proof.} Given a certificate of length $k$ on $\Z/p$, put $U_i(a)=\{y:y\ge_ia\}-a$. If $x+id\in U_i(a)$ for all $i$, the progression with first term $a+x$ and step $d$ dominates $a$, so $x=0$ and $d=0$. Lemma~\ref{lem:null} applies, and $|U_i(a)|-1$ is the number of elements above $a$ in $\le_i$. Summing over $a$ gives $kp(p-1)/2\le p(k-2)(p-1)$, that is $k\ge4$. For $k=4$ both sides are equal, so equality holds in Lemma~\ref{lem:null} at every $a$. A nontrivial group contains some $\Z/p$, and certificates restrict to subgroups. \myend
+
+\begin{proposition}[computer-assisted]\label{prop:search}
+The groups $\Z/5$, $\Z/7$ and $\Z/11$ carry no certificate of length four. Hence neither does any finite abelian group whose order is divisible by $5$, $7$ or $11$.
+\end{proposition}
+
+\lead{Proof.} We normalise by an affine map so that the greatest element of $\le_0$ is $0$ and the next is $1$. Fill all orders from the top. If $a$ is unplaced in an order, every placed element is above it. If $a$ is placed, its suffix is known. We prune when these forced suffixes, including $a$, already contain a progression other than $(a,a,a,a)$. For $p=5$ and $7$ this suffices, and for $p=5$ a second method confirms the result. For $p=11$ the search also prunes if the sum $2p+2$ of Corollary~\ref{cor:count} lies outside the possible range of suffix sizes for some $a$. It visits $5{,}161{,}592$ nodes. As controls, the same programs find certificates of length four on $\Z/2$ and $\Z/4$ and of length five on $\Z/5$ and $\Z/7$. \myend
+
+So five is the least $k$ for which every finite abelian group carries a certificate of length $k$, and at length four the $2$-groups do while every group with an element of order $3$, $5$, $7$ or $11$ does not. These calculations do not decide whether some $\Z/p$ with prime $p\ge13$ carries a certificate of length four.
+
+\lead{Orders and rank.} Failure of the order method need not imply small rank. For example, Theorem~\ref{th:average} gives full rank on $(\Z/3)^n$ at length four even with zeros off the diagonal. At length three the coefficient field matters. On this same group the indicator $\delta_0(x+y+z)$ is a progression tensor with nonzero diagonal. In characteristic three its slice rank is exponentially smaller than $3^n$ as $n$ grows \cite{T}. In every other characteristic it has slice rank $3^n$ by the semisimple group algebra result of Blasiak, Church, Cohn, Grochow and Umans \cite[Corollary~B.7]{BCCGU}, after negating one coordinate.
+
+\parthead{Cyclic groups and short progressions}\label{sec:short}
+
+For a tensor $T$ with support $S$, write $\nu^*(T)$ for the maximum of $\sum_{z\in S}w(z)$ over all \emph{fractional matchings}, that is, nonnegative real weights with
+\[
+           \sum_{z\in S:\,z_i=c} w(z)\le1
+           \qquad\text{for every position $i$ and value $c$.}
+\]
+A \emph{cover} assigns nonnegative costs $b_i(c)$ with $\sum_i b_i(z_i)\ge1$ on $S$. Multiplying by $w(z)$ and summing gives $\nu^*(T)\le\sum_{i,c} b_i(c)$. This is the support linear program of Derksen \cite[Section~4]{D}. In general a cover in a different basis can cost less. Indeed the example in characteristic three above has a diagonal matching of size $3^n$.
+
+Blasiak et al.\ proved full flat rank and slice rank for the cyclic group multiplication tensor over every field \cite[Theorem~B.8]{BCCGU}. After negating one variable, this tensor is the indicator of $x+y+z=0$. The following bound allows arbitrary tensor entries, missing triples and higher arity. It concerns slice rank only.
+
+\begin{theorem}\label{th:windows}
+Let $N,k\ge2$ and let $T$ on $(\Z/N)^k$ vanish outside
+\[
+                  a_0x_0+\cdots+a_{k-1}x_{k-1}=b
+\]
+where each $a_i$ is a unit modulo $N$. Then $\sr(T)\ge\nu^*(T)$ over every field.
+\end{theorem}
+
+\lead{Proof.} Write $T$ as a sum of $r_i$ slices in direction $i$, summed over all $i$. Let $V_i$ be the span of the corresponding one-variable factors and $\rho_i(A)$ the dimension of the restriction of $V_i$ to $A\subseteq\Z/N$. Put $u_i=a_i^{-1}$. For $c\in\Z/N$ consider the nested windows
+\[
+ W_i(c,L)=\{c+u_i j:0\le j\le L\},\qquad 0\le L<N.
+\]
+Let $m_i(c)$ count the lengths $L$ for which evaluation at $c$ on $V_i$ is independent of the evaluations on $W_i(c,L)\setminus\{c\}$. These lengths form an initial segment. Their indicator is
+\[
+ \rho_i(W_i(c,L))-\rho_i(W_i(c+u_i,L-1)),
+\]
+where a window of length parameter $-1$ is empty. Summing first over $c$ removes the translation in the second term. Summing over $L$ now telescopes, giving
+\[
+                  \sum_c m_i(c)=N\dim V_i\le N r_i .
+\]
+
+Fix $z\in\operatorname{supp} T$. If $\sum_i m_i(z_i)<N$, set $C_i=W_i(z_i,m_i(z_i))$. By the initial segment property there is a vector $v_i$ supported in $C_i$, equal to one at $z_i$, which annihilates $V_i$ under the coordinate pairing. Indeed, subtract from evaluation at $z_i$ a linear combination of the other evaluations that agrees with it on $V_i$. Pairing $T$ with $\bigotimes_i v_i$ gives zero since every slice is killed. But a point of the supporting equation in this box has $x_i=z_i+u_i j_i$ with $0\le j_i\le m_i(z_i)$. Hence $\sum_i j_i$ is divisible by $N$ and lies between $0$ and $N-1$. Only $z$ contributes to the pairing, giving $T(z)\ne0$, a contradiction. Thus $b_i(c)=m_i(c)/N$ is a cover of total cost $\sum_i\dim V_i\le\sum_i r_i$. Each cost depends only on the space in its own direction, the coefficient $a_i$ and $c$. This will matter when we pass to fibres. \myend
+
+\begin{corollary}\label{cor:cyclicshort}
+For a finite cyclic group $G$ the minimum slice rank of a progression tensor with nonzero diagonal is $|G|$ at length four and $|2G|$ at length three, over every field.
+\end{corollary}
+
+\lead{Proof.} The trivial group is immediate. At length four use $x_0-x_1-x_2+x_3=0$ and the diagonal matching. At length three choose one representative $y$ of each fibre of $y\mapsto 2y$ and restrict the middle position to these representatives. Relabel its coordinate by $-2y$ and extend by zero on the unused labels. These operations cannot increase slice rank. The resulting tensor is supported on $x_0+x_1+x_2=0$ and the entries $(y,-2y,y)$ form a matching of size $|2G|$. For equality take the progression indicator
+\[
+          \sum_{t\in 2G} {\bf1}_{2x_1=t}\,{\bf1}_{x_0+x_2=t}.
+          \qquad\square
+\]
+In particular every such three-term tensor has full slice rank for odd $|G|$. For even $|G|$ the indicator has just half that rank.
+
+\lead{Fractional versus integral.} On $\Z/N$, give arbitrary nonzero values to the entries with $x+y+z=0$ and zero elsewhere. Weight $1/N$ on each of these $N^2$ entries gives slice rank $N$. For even $N$ no matching of size $N$ exists. It would use each residue once in each position, so summing the equations would give $0\equiv 3N(N-1)/2\equiv N/2\pmod N$.
+
+\parthead{Four terms by averaging}\label{sec:average}
+
+\begin{theorem}\label{th:average}
+Let $T$ be a progression tensor of length $k$ on a finite abelian group $G$. Then $\sr(T)\ge\nu^*(T)$ over every field in either of the following cases.
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item $k\ge5$.
+\item $k=4$ and the Sylow $p$-subgroups of $G$ are cyclic for every prime $p\ge23$ \textup{(computer-assisted)}.
+\end{itemize}
+In particular a nonzero diagonal forces slice rank $|G|$ in both cases.
+\end{theorem}
+
+\lead{Random orders.} Let $Q$ be a finite abelian group. A box at a progression $q\in Q^k$ is a product $\prod_i C_i$ containing $q$ and no other progression. Write $U_s(c)$ for the suffix starting at $c$ in a total order $s$.
+
+A \emph{random certificate} consists of a law $\Lambda_i$ on orders of $Q$ for each $i$ and, for each $c\in Q$, a law on boxes at $(c,\ldots,c)$ such that $C_i$ has the law of $U_s(c)$ for $s\sim\Lambda_i$. Only the marginals are prescribed. An ordinary certificate gives point masses.
+
+The sizes are constrained. Intersecting each component with a subgroup and restricting the orders preserves the definition on that subgroup. On $\Z/p$, averaging over $c$ gives mean $k(p-1)/2$ for $\sum_i (|C_i|-1)$, since each fixed order uses every suffix size once. Lemma~\ref{lem:null} bounds every sample by $(k-2)(p-1)$ after translation. Thus even random certificates of length three fail on every nontrivial group. For $k=4$ every positive-mass box on $\Z/p$ has total size $2p+2$.
+
+Two observations allow us to use these laws on arbitrary supports.
+\begin{enumerate}\setlength{\itemsep}{2pt}
+\item Random certificates pass from a subgroup and its quotient to the whole group, as in Lemma~\ref{lem:ext}. Sample the two orders independently in each position and order lexicographically with the quotient first. At a given $c$ sample independent boxes at its quotient and subgroup coordinates. In each component, take every fibre in the quotient box in full except the fibre of $c$, in which we take the subgroup component. These are precisely the required suffix marginals. A progression in this product is constant in the quotient, so the subgroup box forces it to be constant at $c$.
+\item After averaging each $\Lambda_i$ over translations, there are compatible boxes at \emph{every} progression $q$. Choose $c$ uniformly in $Q$, sample a box at $(c,\ldots,c)$, and translate its $i$th component by $q_i-c$. This preserves isolation since the vector of translations is a progression. For fixed $q_i$ the resulting component has the law of the suffix at $q_i$ in a uniformly translated order. If full orders are needed, sample them conditionally on these suffixes.
+\end{enumerate}
+
+\lead{Lifting the cover.} Suppose $G=H\times Q$, where $H$ is cyclic and $Q$ has a random certificate of length $k$. We treat $k=4$ with any such $H$ and $k\ge5$ with $H=\{0\}$. In the four-term case the coordinates in $H$ satisfy $x_0-x_1-x_2+x_3=0$.
+
+Fix a slice decomposition and the spaces $V_i$ of its one-variable factors. Write $\rho_i(C)$ for the dimension of $V_i$ restricted to $H\times C$. For $c\in C$ let $K_i(c,C)$ be the subspace of this restriction supported on $H\times\{c\}$, viewed as functions on $H$. Its dimension is
+\[
+           \rho_i(C)-\rho_i(C\setminus\{c\}).
+\]
+For a progression $q$ in $Q$ and a box at $q$, restrict the tensor to $\prod_i(H\times C_i)$. It is now supported on the product of the fibres over $q_i$. On those fibres it has a decomposition with one-variable factors in $K_i(q_i,C_i)$.
+
+Indeed, inside the restriction of $V_i$ choose a complement to the kernel $K_i(q_i,C_i)$. Its intersection with the space of all functions supported on the fibre is zero. Extend bases to obtain a projection onto that space killing the complement. Applying these projections in all positions fixes the restricted tensor and sends each one-variable factor into the indicated kernel. This is the cancellation argument of Karingula and Lovett \cite[Lemma~5 and proof of Theorem~1]{KL}. Off the chosen box the other blocks need not vanish, so additivity for direct sums \cite{Gow} alone does not give the claim.
+
+Apply the window construction to $K_i(c,C)$, writing $b_i(h;c,C)$ for its cost at $h$. If $H$ is trivial, use the dimension of this kernel as the cost. In either case
+\[
+  \sum_{h\in H} b_i(h;c,C)=\dim K_i(c,C).
+\]
+For a support point $((h_i,q_i))_i$ and every box at $q$, the preceding decomposition gives $\sum_i b_i(h_i;q_i,C_i)\ge1$. The crucial point is that each cost uses only its own component of the box. Thus for the translation-averaged laws the numbers
+\[
+               B_i(h,c)=\mathbb E_s\, b_i(h;c,U_s(c))
+\]
+cover every support point at once. For each fixed order the dimension differences telescope down its successive suffixes. Hence $\sum_{h,c}B_i(h,c)=\dim V_i$.
+
+\lead{Finite verification.} For $p=2,3,5,7,11,13,17,19$ the files \texttt{critical/cert\_p.txt} give four lists of orders on $\Z/p$ and a list of boxes at zero with rational weights. The file positions are numbered $1$ to $4$. Apply a uniform affine bijection to a sampled order. At $c$ apply the map $y\mapsto uy+c$ to all components of a sampled box, with $u$ uniform among units.
+
+For example, at $p=3$ take $(0,1,2)$ in each list and three equally weighted boxes. With $S=\Z/3$, $A=\{0,1\}$ and $B=\{0,2\}$, they are
+\[
+ (\{0\},\{0\},S,S),\qquad (A,A,A,B),\qquad (S,S,\{0\},\{0\}).
+\]
+The middle box forces the first three terms to coincide since all three lie in $A$, and the last repeats the first. Each position sees each size once. Dilation makes the two possible two-element sets at zero equally likely, as required.
+
+After clearing denominators, \texttt{fraccheck/fraccert.py} checks the two marginals for each $c$, position and subset exactly. It tests all $p^2$ starts and steps in each of $963\,236$ distinct transformed boxes ($965\,546$ draws before merging). Independently, \texttt{critical/verify.py} checks at zero and compares masses by dilation class. Both laws are uniform within each class after translation to zero.
+
+\lead{Proof of Theorem~\ref{th:average}.} For $k\ge5$ take $Q=G$ and use the ordinary certificate proved above. For $k=4$ take $H$ to be the product of the Sylow subgroups at primes at least $23$. This is cyclic. The product $Q$ of the remaining Sylow subgroups has a chain with successive quotients of prime orders from the verified list. Observation~1 gives a random certificate on $Q$. Lifting gives the bound. A nonzero diagonal gives a matching of size $|G|$. \myend
+
+\lead{Finding the tables for 17 and 19.} We sought weights on boxes at zero. Each component $C$ gives an edge $[C]\to[C\setminus\{0\}]$ between affine equivalence classes of subsets. Give each of the four edges of a box of weight $w$ mass $pw/4$. We imposed flow conservation at every class except the full and empty sets. Every path from the full set to the empty set has length $p$. The total edge mass is $p$, so this is a unit flow. Decomposing it into paths gives orders by successive deletion. Each edge can be realised on the current set by any affine map sending $C$ onto it, deleting the image of zero. Recentring at the deleted element recovers $C$ up to dilation. A uniform affine image makes the rank of a fixed $c$ uniform along each path, hence its suffix law uses the edge masses divided by $p$.
+
+To give all positions this same component law up to dilation, average each box under the identity, reversal, the map
+\[
+             (x_0,x_1,x_2,x_3)\longmapsto(3x_1,x_0,-x_3,-3x_2)
+\]
+and its reversal. The displayed map takes start $x$ and step $d$ to $3x+3d$ and $-2x-3d$. Its determinant is $-3$, a unit. Thus all four maps preserve isolation at zero. Each position sees each original component once up to dilation. The flows used $117$ and $571$ boxes before symmetrisation. The proof checks the final tables directly.
+
+\lead{The square at $23$.} Submodularity lets us allow a small loss in the flow identity. We recover the full bound by rounding twice, even when the matching number is fractional.
+
+\begin{theorem}[computer-assisted]\label{th:square}
+Let $H$ be finite cyclic, $Q=\Z/23$ and $T$ a four-term progression tensor on $H\times Q$ over any field. Put $m=\lceil\nu^*(T)\rceil$. If $m\le1016$, then $\sr(T)\ge m$. In particular this holds for every support on $(\Z/23)^2$, including in characteristic $23$. A nonzero diagonal on this square forces slice rank $529$.
+\end{theorem}
+
+\lead{Proof.} Put $p=23$. Use a minimum slice decomposition and the restriction dimensions $\rho_i$ from the lifting argument. Fix \emph{one} box $C$ at zero in $Q^4$ and write $A^-=A\setminus\{0\}$. At $(h,c)$ in position $i$ use the cost $b_i(h;c,c+C_i)$ from $K_i(c,c+C_i)$. These costs cover the entire support simultaneously. Indeed, at a support point over $q$ the box with components $q_i+C_i$ isolates $q$, and the cost in direction $i$ depends only on that coordinate. Summing first over $h$ gives an integer total cost, so
+\[
+ L(C)=\sum_{i,c}\bigl(\rho_i(c+C_i)-\rho_i(c+C_i^-)\bigr)\ge m .
+\]
+This first rounding uses the integrality of the cost for each fixed box, before averaging.
+
+Define $F(A)=\sum_i\mathbb E_{c,u}\rho_i(c+uA)$ for independent uniform $c\in Q$ and $u\in Q^\times$. This function is affine-invariant, increasing and submodular. Indeed $\rho_i(A)$ is the dimension of the span of the evaluations on $H\times A$ in $V_i^*$. The span for an intersection is contained in the intersection of the spans. Also $F(\varnothing)=0$ and $F(Q)=\sum_i\dim V_i\le\sr(T)$. Choose one of the four maps $\sigma$ above uniformly and an independent uniform unit $u$. At each position every component occurs once up to dilation. Thus
+\[
+ m\le\mathbb E_{u,\sigma} L(u\sigma C)=\frac p4 E_C(F),\qquad E_C(F)=\sum_{j=0}^3\bigl(F(C_j)-F(C_j^-)\bigr).
+\]
+
+The file \texttt{critical/submodular23.txt} supplies positive integers $D,w_C,v_r$ satisfying the following identity on affine classes.
+\[
+ D\bigl(F(Q)-F(\varnothing)\bigr)
+  =\sum_C w_C E_C(F)+\sum_r v_r J_r(F),\qquad
+ W=\sum_C w_C,\qquad \frac{4W}{23D}>\frac{1015}{1016}.
+\]
+There are $333$ boxes. One $J_r$ is $F(Q)-F(Q\setminus\{0\})$. The other $53$ are, for distinct $x,y\in A$,
+\[
+ F(A\setminus\{x\})+F(A\setminus\{y\})-F(A)-F(A\setminus\{x,y\}).
+\]
+All are nonnegative. The program \texttt{checks/submodular23.py} tests isolation for every start and step and adds the coefficients of each affine class. Independently, \texttt{checks/expand23.py} expands the maps and compares coefficients on actual subsets in each position. Both checks use integers only.
+
+For $m>0$ it follows that
+\[
+ \sr(T)\ \ge\ F(Q)\ \ge\ \frac{4W}{23D}\,m\ >\ \frac{1015}{1016}\,m .
+\]
+For $m\le1016$ the last expression is at least $m-1$, so integrality of slice rank gives the claim. On the square $m\le529$ by the constraints in any one position. A full diagonal attains this bound. \myend
+
+\parthead{The coefficient field}\label{sec:char}
+
+\begin{theorem}\label{th:character}
+Let $k\ge2$ and let $G=H\times Q$ be finite abelian, with $|H|$ invertible in $\F$ and $Q$ carrying a random certificate of length $k$. Suppose $T$ on $G^k$ is supported on tuples $((h_i,q_i))_i$ for which $q$ is a progression and
+\[
+                  \sum_i a_i(h_i)=b\quad\text{in }H,
+\]
+where each $a_i$ is an automorphism of $H$. Then $\sr(T)\ge\nu^*(T)$.
+\end{theorem}
+
+The first minimisation below is the one in Derksen's stable rank \cite[Corollary~4.2 and Theorem~4.4]{D}. Using symmetries to restrict flags is familiar from invariant theory, for example in the work of Derksen and Makam \cite{DM}.
+
+\lead{Optimal flags.} We may replace $\F$ by an algebraic closure. Extending scalars leaves the support unchanged and cannot increase slice rank. Regard $T$ as an element of $\bigotimes_i \F^{G}$. In arbitrary bases of these spaces assign each basis vector a real weight in $[0,1]$. Require that every nonzero coefficient of $T$ in the resulting product basis have total weight at least one. Minimise the sum of all weights and, subject to this, the sum of their squares. A minimum exists since only finitely many support patterns occur and each gives a compact feasible set of weights. The first minimum is at most $\sr(T)$. Indeed extend a basis of each $V_i$ from a minimum slice decomposition to a full basis. Give the initial basis vectors weight one and the rest weight zero. Each slice has a factor in some $V_i$, so every nonzero coefficient uses at least one initial vector.
+
+In position $i$ let $F_i(t)$ be the span of the basis vectors of weight at least $t$. Feasibility means
+\[
+ T\in \sum_{t_0+\cdots+t_{k-1}\ge1}
+          F_0(t_0)\otimes\cdots\otimes F_{k-1}(t_{k-1}),
+\]
+where the $t_i$ range over the finitely many weights in that position. Thus a change to any basis adapted to the same weighted flag preserves feasibility and both costs.
+
+Any two flags $(A_j),(B_r)$ admit a common adapted basis. On $A_j/A_{j-1}$ use the flag of images of $A_j\cap B_r$. Lift each vector of an adapted basis inside the first such intersection mapping onto a space containing it. Induction on $j$ shows that the lifts in each intersection span it.
+
+Consequently any two minimisers induce identical weighted flags. Express both on common adapted bases and take the midpoint of the two weight lists. Every support inequality is linear, so the midpoint is feasible with the same first cost. Strict convexity of the second cost forces equality of the lists. In particular every tuple of invertible linear maps preserving the line of a nonzero $T$ preserves these flags.
+
+\lead{Proof of Theorem~\ref{th:character}.} We may assume $T\ne0$. For every character $\chi:H\to\F^\times$, multiplication in direction $i$ by $\chi(a_i(h))$ sends $T$, when applied in all directions, to $\chi(b)T$. Each optimal flag therefore splits over the fibres $\{h\}\times Q$. Indeed the characters separate the $h$ since $|H|$ is invertible and the field is algebraically closed. The cyclic factors of $H$ give $|H|$ characters. Character orthogonality expresses projection onto the fibre at $h$ as a linear combination of the diagonal maps. At $h'$ its multiplier is
+\[
+             \frac{1}{|H|}\sum_{\chi}\chi(a_i(h'-h))={\bf1}_{h'=h}.
+\]
+
+\newpage
+In each fibre and position fix an order $s$ on $Q$ for the moment. Choose a basis adapted both to the induced weighted flag and to the coordinate subspaces on successive \emph{prefixes} of $s$. Label a basis vector by $c$ when it first enters at the prefix ending at $c$. The basis matrix is upper triangular with nonzero diagonal in order $s$, so the dual functional extracting coefficient $c$ is supported on the \emph{suffix} $U_s(c)$ and is nonzero at $c$. Fix these choices for every order. Assign to $(h,c)$ the expected weight of its labelled vector under the translation-averaged order law in that position. Summing over all labels preserves the first minimum.
+
+At a support point $((h_i,q_i))_i$, couple the orders on the indicated fibres as in Observation~2. The suffixes at $q_i$ isolate $q$. Applying the corresponding dual functionals, extended by zero off their fibres, leaves just the given entry times nonzero diagonal factors. Its coefficient in the adapted bases is therefore nonzero. The sum of its weights is at least one for every such coupling. Taking expectations gives a cover in the original coordinates of cost at most $\sr(T)$. \myend
+
+In fact the first minimum equals $\nu^*(T)$. The constructed cover costs exactly that minimum. Conversely the original basis admits a cover of cost $\nu^*(T)$ by linear programming duality, and costs above one can be clipped to one.
+
+\begin{corollary}\label{cor:fields}
+For four-term progression tensors on any finite abelian group $G$, the fractional matching bound holds in characteristic zero and in every positive characteristic not dividing $|G|$. It also holds in each characteristic $p\le19$, using the verified certificates when needed.
+\end{corollary}
+\lead{Proof.} Use $h_0-h_1-h_2+h_3=0$. Take $Q$ trivial if $|G|$ is invertible, and otherwise take $Q$ to be the Sylow $p$-subgroup and $H$ the product of the other Sylow subgroups. \myend
+
+With $Q$ trivial the theorem applies to $x_0+x_1+x_2=0$ on every finite abelian group $G$ with $|G|$ invertible. The relabelling in Corollary~\ref{cor:cyclicshort} therefore gives the same sharp three-term minimum $|2G|$ on all these groups. For odd $|G|$ the relabelling is bijective and gives the full fractional matching bound.
+
+\parthead{Remarks}\label{sec:remarks}
+\lead{What remains at length four.} The following cases allow arbitrary supports.
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Group & Characteristic & Matching bound\\
+\midrule
+$(\Z/19)^n\times\Z/23$ & any & Theorem~\ref{th:average}\\
+$(\Z/23)^2$ & any & Theorem~\ref{th:square}\\
+$(\Z/23)^3$ & different from $23$ & Corollary~\ref{cor:fields}\\
+$(\Z/23)^3$ & $23$ & undecided here\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $|G|<29^2$ the bound holds over every field. A noncyclic Sylow subgroup at $p\ge23$ forces $G\cong(\Z/23)^2$ in this range. The inequality at $23$ gives no random certificate for the product argument.
+
+\lead{The middle order.} Tao and Sawin explain the length eight in their proof by the binary patterns of a rotation \cite[after Proposition~11]{TS}. Their orders and Borst's are the usual order of $\{0,\ldots,n-1\}$ and its reverse. Allowing different cut points still fails at length five in several small cases. For orders $y\mapsto\res{\pm(y-c)}$ chosen independently, exhaustive search on $\Z/7$, $\Z/11$ and $\Z/13$ gives minimum length six. Position~$2$ of Theorem~\ref{th:cyclic} comes from the dilation $y\mapsto-2y$, which is what makes five enough.
+
+\newpage
+\lead{Bounds beyond slice rank.} Karam \cite[Theorem~1.1]{K} bounds the density of subsets of $(\Z/4)^n$ without four-term progressions with pairwise distinct terms by $3\mathrm{e}^{-n/200}$. Such a set can still contain progressions with repeated terms. Suppressing those entries may make the restriction diagonal, but Theorem~\ref{th:main} still forces slice rank $4^n$ if every constant entry is retained. Karam uses a different rank \cite[Section~1.2]{K}. Likewise the exponential saving of Pach and Palincza for six terms in $(\Z/6)^n$ \cite[Theorem~1.2]{PP} cannot follow from the bound $|A|\le\sr(T)$ for a progression tensor of length six with nonzero diagonal. These obstructions concern progressions in their natural order. They do not address tensors supported on a larger set of permutations of the points.
+
+\lead{Verification.} The accompanying Lean files prove Theorem~\ref{th:main}, the explicit orders and the optimal universal length for ordinary orders. They do not cover the polynomial counting lemma, the searches, or Sections~\ref{sec:short}--\ref{sec:char}. Those sections use written proofs, with exact finite checks for the indicated prime quotients. The ancillary files include two verifiers each for the order tables and the inequality at $23$.
+
+\begingroup
+\renewcommand{\refname}{\large References}
+\setlength{\emergencystretch}{3em}
+\raggedright\small
+\begin{thebibliography}{99}\setlength{\itemsep}{4pt}
+\bibitem{Alon} N. Alon. \emph{Combinatorial Nullstellensatz}. Combinatorics, Probability and Computing \textbf{8} (1999), 7--29. \href{https://doi.org/10.1017/S0963548398003411}{doi:10.1017/S0963548398003411}.
+
+\bibitem{BCCGU} J. Blasiak, T. Church, H. Cohn, J. A. Grochow and C. Umans. \emph{Which groups are amenable to proving exponent two for matrix multiplication?} \href{https://arxiv.org/abs/1712.02302v1}{arXiv:1712.02302v1} (2017).
+
+\bibitem{B} S. J. Borst. \emph{Using the slice rank for finding upper bounds on the size of cap sets}. Bachelor thesis, Delft University of Technology, January 2018. Supervisor D. C. Gijswijt.
+\href{https://repository.tudelft.nl/file/File_2bed5254-a926-46dc-a0e4-d6d0aca98111}{repository.tudelft.nl}.
+
+\bibitem{CFS} P. L. Clark, A. Forrow and J. R. Schmitt. \emph{Warning's second theorem with restricted variables}. \href{https://doi.org/10.1007/s00493-015-3267-8}{Combinatorica \textbf{37} (2017), 397--417}. Numbering from \href{https://arxiv.org/abs/1404.7793v2}{arXiv:1404.7793v2}.
+
+\bibitem{D} H. Derksen. \emph{The $G$-stable rank for tensors}. \href{https://doi.org/10.2140/ant.2022.16.1071}{Algebra \& Number Theory \textbf{16} (2022), 1071--1097}. Numbering from \href{https://arxiv.org/abs/2002.08435v1}{arXiv:2002.08435v1}.
+
+\bibitem{DM} H. Derksen and V. Makam. \emph{Polystability in positive characteristic and degree lower bounds for invariant rings}. \href{https://doi.org/10.4171/JCA/66}{Journal of Combinatorial Algebra \textbf{6} (2022), 353--405}.
+
+\bibitem{Gow} W. T. Gowers. \emph{The slice rank of a direct sum}.
+\href{https://arxiv.org/abs/2105.08394v2}{arXiv:2105.08394v2} (2021).
+
+\bibitem{K} T. Karam. \emph{A rank on order-4 tensors and exponentially small density for subsets of $\Z_4^n$ without 4-term progressions}. Submitted 16 December 2026.
+\href{https://arxiv.org/abs/2612.27199v1}{arXiv:2612.27199v1}.
+
+\bibitem{KL} S. R. Karingula and S. Lovett. \emph{Limitations of the slice rank method in additive combinatorics}. Preprint, 22 September 2026.
+\href{https://arxiv.org/abs/2609.27044v1}{arXiv:2609.27044v1}.
+
+\bibitem{PP} P. P. Pach and R. Palincza. \emph{Sets avoiding six-term arithmetic progressions in $\Z_6^n$ are exponentially small}. SIAM Journal on Discrete Mathematics \textbf{36} (2022), 1135--1142.
+\href{https://doi.org/10.1137/21M1413766}{doi:10.1137/21M1413766}. Numbering from \href{https://arxiv.org/abs/2009.11897v1}{arXiv:2009.11897v1}.
+
+\bibitem{T} T. Tao. \emph{A symmetric formulation of the Croot--Lev--Pach--Ellenberg--Gijswijt capset bound}. Blog post, 18 May 2016, \href{https://terrytao.wordpress.com/2016/05/18/a-symmetric-formulation-of-the-croot-lev-pach-ellenberg-gijswijt-capset-bound/}{terrytao.wordpress.com}.
+
+\bibitem{TS} T. Tao and W. Sawin. \emph{Notes on the ``slice rank'' of tensors}. Blog post, 24 August 2016, \href{https://terrytao.wordpress.com/2016/08/24/notes-on-the-slice-rank-of-tensors/}{terrytao.wordpress.com}.
+\end{thebibliography}
+\endgroup
+\end{document}

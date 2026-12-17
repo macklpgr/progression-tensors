@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: Please cite this version of the preprint. The name records contributor credit.
+  The text was primarily AI-generated. See the README for verification scope.
+title: Five orders for progression tensors
+authors:
+- given-names: Mack
+  family-names: Grenfell
+  orcid: https://orcid.org/0009-0009-6690-5121
+version: '1'
+date-released: 2026-12-17
+url: https://github.com/macklpgr/progression-tensors/releases/tag/v1
+repository-code: https://github.com/macklpgr/progression-tensors

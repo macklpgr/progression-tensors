@@ -1,0 +1,13 @@
+# Latin certificate for Z_7: progression orders, boxes u_i[0,L_i]
+p 7
+order 1 1 0 1 2 3 4 5 6
+order 2 1 0 1 2 3 4 5 6
+order 3 1 0 1 2 3 4 5 6
+order 4 1 0 1 2 3 4 5 6
+box 1/7 1 1 127 127
+box 1/7 3 73 31 123
+box 1/7 7 17 63 87
+box 1/7 15 63 5 51
+box 1/7 31 127 1 19
+box 1/7 63 43 15 33
+box 1/7 127 31 73 1

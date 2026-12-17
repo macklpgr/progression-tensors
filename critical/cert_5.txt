@@ -1,0 +1,11 @@
+# Latin certificate for Z_5: progression orders, boxes u_i[0,L_i]
+p 5
+order 1 1 0 1 2 3 4
+order 2 1 0 1 2 3 4
+order 3 1 0 1 2 3 4
+order 4 1 0 1 2 3 4
+box 1/5 1 1 31 31
+box 1/5 3 3 29 23
+box 1/5 7 15 11 9
+box 1/5 15 21 17 21
+box 1/5 31 31 1 1
